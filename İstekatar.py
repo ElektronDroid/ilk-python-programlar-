@@ -1,5 +1,7 @@
-import requests as req
+
+        import requests as req
 import tkinter as tk
+import threading as th
 class Kontrol:
     def __init__(self):
         self.pencere=tk.Tk()
@@ -12,7 +14,7 @@ class Kontrol:
         self.etiket.pack()
         self.giriş=tk.Entry(self.pencere)
         self.giriş.pack()
-        self.giris_dugme=tk.Button(self.pencere,text="istek at",command=self.motor)
+        self.giris_dugme=tk.Button(self.pencere,text="istek at",command=self.işçi)
         self.giris_dugme.pack()
         self.hata_durum=tk.Label(self.pencere,text=self.hata)
         self.hata_durum.pack()
@@ -42,8 +44,10 @@ class Kontrol:
             self.configler()
     def configler(self):
         self.etiket.config(text=self.durum)
+    def işçi(self):
+        self.iş=th.Thread(target=self.motor)
+        self.iş.start()
 if __name__=="__main__":
     kontrolcü=Kontrol()
     kontrolcü.pencere.mainloop()
             
-        
