@@ -1,5 +1,5 @@
 
-        import requests as req
+import requests as req
 import tkinter as tk
 import threading as th
 class Kontrol:
